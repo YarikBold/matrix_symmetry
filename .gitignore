@@ -13,3 +13,7 @@ __pycache__/
 .coverage.*
 htmlcov/
 coverage.xml
+
+# Локальная учебная база ЛР № 5
+/matrix_history.sqlite3
+/matrix_history.sqlite3-*
