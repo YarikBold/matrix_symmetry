@@ -31,4 +31,6 @@ td:last-child { white-space: nowrap; }
 td button { margin-right: .25rem; }
 .error { color: #a42b22; }
 #result { font-weight: 600; }
+dl { display: grid; grid-template-columns: max-content auto; gap: .4rem 1.25rem; }
+dd { margin: 0; font-weight: 600; }
 @media(max-width: 36rem) { header { display: block; margin-bottom: 1rem; } }

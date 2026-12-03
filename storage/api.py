@@ -11,6 +11,7 @@ from pydantic import BaseModel, Field, StrictFloat, StrictInt
 from sqlalchemy import delete, func, text
 from sqlalchemy.orm import Session
 
+from storage.analytics import history_summary
 from storage.models import (
     Matrix, SymmetryCheck, check_details, checks_with_matrices, find_check,
     make_check, make_engine,
@@ -66,6 +67,11 @@ def create_app(engine=None):
     @app.get("/", include_in_schema=False)
     def dashboard():
         return FileResponse(FILES / "index.html")
+
+    @app.get("/api/analytics", summary="Статистика истории и прогноз")
+    def analytics():
+        with Session(engine) as session:
+            return history_summary(session)
 
     @app.get(API, response_model=list[CheckSummary])
     def list_checks(

@@ -1,0 +1,43 @@
+name: Database and API
+
+on:
+  push:
+    branches: [main, develop]
+    tags: ['v1.2.*']
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Получение проекта
+        uses: actions/checkout@v7
+      - name: Установка Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Установка зависимостей
+        run: python -m pip install -r requirements-dev.txt -r requirements-lr5.txt
+      - name: Инициализация чистой SQLite миграциями
+        run: |
+          python -m alembic upgrade head
+          python -m alembic check
+          python -m storage.cli demo
+          python -m storage.cli list
+      - name: Инспекция кода
+        run: python -m flake8 --max-line-length=100 storage database_checks
+      - name: Хранилище, REST API, аналитика и миграции
+        run: |
+          python -m pytest -q database_checks/database_suite.py database_checks/level3_suite.py             --junitxml=database-tests.xml
+      - name: Сохранение результатов
+        uses: actions/upload-artifact@v7
+        with:
+          name: database-test-report
+          path: database-tests.xml
+          if-no-files-found: error

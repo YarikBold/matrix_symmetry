@@ -4,7 +4,7 @@ import os
 from datetime import datetime, timezone
 
 from sqlalchemy import (
-    CheckConstraint, DateTime, Double, ForeignKey, String, create_engine,
+    CheckConstraint, DateTime, Double, ForeignKey, Index, String, create_engine,
     event, func, select,
 )
 from sqlalchemy.orm import (
@@ -56,6 +56,7 @@ class SymmetryCheck(Base):
     __tablename__ = "symmetry_checks"
     __table_args__ = (
         CheckConstraint("length(title) BETWEEN 1 AND 100", name="ck_check_title"),
+        Index("ix_symmetry_checks_created_at", "created_at", "id"),
         {"sqlite_autoincrement": True},
     )
 

@@ -10,7 +10,7 @@ matrices, matrix_cells и symmetry_checks. Файл SQLite по умолчани
 создаётся в корне проекта. Адрес можно задать через SYMMETRY_DB_URL.
 
 ```bash
-python -m storage.cli init
+python -m alembic upgrade head
 python -m storage.cli demo
 python -m uvicorn storage.api:app --host 127.0.0.1 --port 8053
 ```
@@ -27,6 +27,7 @@ http://127.0.0.1:8053/docs, спецификация — по /openapi.json.
 | GET | /api/checks/{check_id} | 200, матрица и результат |
 | PUT | /api/checks/{check_id} | 200, полностью заменены название и матрица |
 | DELETE | /api/checks/{check_id} | 204, проверка удалена |
+| GET | /api/analytics | 200, статистика и учебный прогноз |
 
 GET списка принимает q (фрагмент названия), size (порядок матрицы)
 и sort (newest, oldest или title). Неверные данные возвращают 422,
@@ -51,6 +52,8 @@ GET списка принимает q (фрагмент названия), size 
   "symmetric": true
 }
 ```
+
+[Миграции и статистика](database_migrations.md). Для заполненной базы уровней 1–2 сначала пометь исходную ревизию согласно инструкции.
 
 Это квадратная матрица: элементы с индексами [0][1] и [1][0] равны,
 поэтому признак symmetric имеет значение true.

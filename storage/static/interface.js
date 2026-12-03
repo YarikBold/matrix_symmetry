@@ -81,6 +81,7 @@ async function refresh() {
           if (editing === check.id) setEditor();
           report("Проверка удалена.");
           await refresh();
+          await refreshAnalytics();
         }),
       );
     }
@@ -104,6 +105,7 @@ editor.addEventListener("submit", async (event) => {
     setEditor();
     report(`Проверка №${result.id} сохранена. ${verdict(result)}.`);
     await refresh();
+    await refreshAnalytics();
   } catch (error) { report(error.message, true); }
   finally { submit.disabled = false; }
 });
@@ -128,4 +130,21 @@ try {
   }
 } catch (error) { report("Не удалось восстановить фильтры.", true); }
 
+async function refreshAnalytics() {
+  try {
+    const data = await request("/api/analytics");
+    ui("analytics").hidden = data.total === 0;
+    ui("analytics-status").textContent = data.total ? "" : "В истории пока нет данных.";
+    ui("total").textContent = data.total;
+    ui("symmetric-percent").textContent = `${data.symmetric_percent} %`;
+    ui("average-size").textContent = data.average_size ?? "";
+    ui("forecast").textContent = data.forecast
+      ? `Прогноз на ${data.forecast.date}: ${data.forecast.estimated_checks} проверок.`
+      : "Для прогноза нужны записи как минимум за три дня.";
+  } catch (error) {
+    ui("analytics-status").textContent = error.message;
+  }
+}
+
 refresh();
+refreshAnalytics();
