@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Проверка симметрии матриц</title>
+  <link rel="stylesheet" href="/static/interface.css">
+  <script defer src="/static/interface.js"></script>
+</head>
+<body>
+<main>
+  <header><h1>Проверка симметрии матриц</h1><a href="/docs">Swagger UI</a></header>
+  <section>
+    <h2 id="editor-title">Новая проверка</h2>
+    <form id="editor">
+      <label>Название <input id="title" maxlength="100" required></label>
+      <label>Квадратная матрица
+        <textarea id="matrix" rows="3" placeholder="2 -1&#10;-1 4"
+                  required aria-describedby="matrix-help"></textarea>
+      </label>
+      <p id="matrix-help">Одна строка матрицы на строку ввода. Числа разделяй пробелами.</p>
+      <button id="save-check" type="submit">Проверить и сохранить</button>
+      <button id="cancel-edit" type="button" class="secondary" hidden>Отмена</button>
+    </form>
+    <p id="result" role="status"></p>
+  </section>
+  <section>
+    <h2>История проверок</h2>
+    <form id="filter">
+      <label>Название <input id="query" type="search"></label>
+      <label>Порядок матрицы <input id="size" type="number" min="1" step="1"></label>
+      <label>Сортировка
+        <select id="sort">
+          <option value="newest">Сначала новые</option>
+          <option value="oldest">Сначала старые</option>
+          <option value="title">По названию</option>
+        </select>
+      </label>
+      <button type="submit">Применить</button>
+      <button id="reset-filters" type="button" class="secondary">Сбросить</button>
+    </form>
+    <p id="count" role="status"></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">№</th><th scope="col">Название</th>
+          <th scope="col">Размер</th><th scope="col">Результат</th>
+          <th scope="col">Действия</th></tr></thead>
+        <tbody id="checks"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</body>
+</html>

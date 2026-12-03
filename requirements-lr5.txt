@@ -1,1 +1,4 @@
 SQLAlchemy>=2.0,<2.1
+fastapi>=0.165,<1
+uvicorn>=0.32,<1
+httpx2>=2,<3
