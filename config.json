@@ -1,0 +1,6 @@
+{
+  "project_api_url": "http://127.0.0.1:8053",
+  "exchange_directory": "lr7_exchange",
+  "emulator_database": "crm_lr7.sqlite3",
+  "log_path": "crm_sync.log"
+}
